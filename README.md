@@ -32,3 +32,11 @@ Download the data into `data/raw`, then:
     uvicorn src.api:app
     python -m pytest
     python src/monitor.py
+
+## Experiment: card history features
+Added past payment counts, time since last payment and amount vs usual.
+Validation average precision (without -> with): 0.590 -> 0.592, 0.579 -> 0.577, 0.611 -> 0.617.
+No clear gain, so they are not in the deployed model.
+
+## Next steps
+Tuning and evaluation, database, live payment replay, review queue, retraining, Docker and CI.
