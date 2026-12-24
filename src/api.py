@@ -12,7 +12,7 @@ def score(payment: dict):
     row = pd.DataFrame([payment]).reindex(columns=m["feats"])
     for c in m["feats"]:
         if c in m["cats"]:
-            row[c] = pd.Categorical(row[c], categories=m["cats"][c])
+            row[c] = pd.Categorical(row[c].where(row[c].isin(m["cats"][c])), categories=m["cats"][c])
         else:
             row[c] = pd.to_numeric(row[c], errors="coerce")
     p = float(m["model"].predict_proba(row)[0, 1])
