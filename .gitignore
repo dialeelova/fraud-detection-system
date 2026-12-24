@@ -225,3 +225,5 @@ __marimo__/
 # project
 data/
 .venv/
+models/
+server.log

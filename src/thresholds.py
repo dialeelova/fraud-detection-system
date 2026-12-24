@@ -40,3 +40,9 @@ print("Review share:", round(share, 3), "Block share:", round(np.mean(p_test >= 
 print("Cost with no system:", round(nothing))
 print("Cost with system:", round(total))
 print("Saved:", round(1 - total / nothing, 3))
+
+import os, joblib
+cats = {c: df[c].cat.categories for c in feats if df[c].dtype == "category"}
+os.makedirs("models", exist_ok=True)
+joblib.dump({"model": model, "feats": feats, "cats": cats,
+             "low": low, "high": high}, "models/model.joblib")
