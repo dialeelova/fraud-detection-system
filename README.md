@@ -28,6 +28,7 @@ but average precision fell from 0.649 to 0.503-0.514, so performance must be tra
 Download the data into `data/raw`, then:
 
     pip install -r requirements.txt
+    docker run -d --name fraud-db -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5432:5432 postgres:17
     python src/thresholds.py
     uvicorn src.api:app
     python -m pytest

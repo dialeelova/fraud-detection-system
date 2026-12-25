@@ -3,6 +3,9 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 m = joblib.load("models/model.joblib")
+from src import db
+
+db.init()
 app = FastAPI()
 
 @app.post("/score")
@@ -17,4 +20,5 @@ def score(payment: dict):
             row[c] = pd.to_numeric(row[c], errors="coerce")
     p = float(m["model"].predict_proba(row)[0, 1])
     action = "block" if p >= m["high"] else "review" if p >= m["low"] else "approve"
+    db.save(payment, p, action)
     return {"fraud_probability": round(p, 4), "action": action}
