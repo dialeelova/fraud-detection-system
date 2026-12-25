@@ -13,7 +13,7 @@ feats = [c for c in df.columns if c not in ["TransactionID", "isFraud", "Transac
 a, b = int(len(df) * 0.6), int(len(df) * 0.8)
 train, val, test = df.iloc[:a], df.iloc[a:b], df.iloc[b:]
 
-model = lgb.LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=64, verbose=-1)
+model = lgb.LGBMClassifier(n_estimators=500, learning_rate=0.05, num_leaves=256, verbose=-1)
 model.fit(train[feats], train.isFraud)
 
 def cost(d, p, low, high):
@@ -46,3 +46,4 @@ cats = {c: df[c].cat.categories for c in feats if df[c].dtype == "category"}
 os.makedirs("models", exist_ok=True)
 joblib.dump({"model": model, "feats": feats, "cats": cats,
              "low": low, "high": high}, "models/model.joblib")
+print("Validation cost:", round(min(options)[0]))
