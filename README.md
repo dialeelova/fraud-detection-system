@@ -52,3 +52,11 @@ The model comparison table above uses the earlier 64-leaf model.
 Flagged payments with the main reasons for each, for an analyst to check.
 
 ![Review queue](docs/review-queue.jpg)
+
+## Retraining
+`src/retrain.py` trains a new model on the first 70% of payments, picks its thresholds on the next 10%
+and compares it with the current model on the following 10%. It replaces the model only if the cost is
+at least 1% lower. In this run cost fell from 135,784 to 111,392 (about 18%). Earlier results in this
+README are for the previous model. Labels are assumed to be known by the time of retraining.
+
+    python src/retrain.py
