@@ -48,7 +48,7 @@ On the test period, cost saved was lower than with 64 leaves (49.3% vs 53.8%). T
 made on validation cost (294,933 vs 301,715), so savings clearly vary between periods.
 The model comparison table above uses the earlier 64-leaf model.
 
-## Review queue
+## Analyst screen
 Flagged payments with the main reasons for each, for an analyst to check.
 
 ![Review queue](docs/review-queue.jpg)
