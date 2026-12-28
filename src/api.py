@@ -22,3 +22,6 @@ def score(payment: dict):
     action = "block" if p >= m["high"] else "review" if p >= m["low"] else "approve"
     db.save(payment, p, action)
     return {"fraud_probability": round(p, 4), "action": action}
+
+from src.review import router
+app.include_router(router)
