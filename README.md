@@ -51,9 +51,4 @@ The model comparison table above uses the earlier 64-leaf model.
 ## Review queue
 Flagged payments with the main reasons for each, for an analyst to check.
 
-![Review queue](docs/review-queue.png)
-
-## Review queue
-Flagged payments with the main reasons for each, for an analyst to check.
-
-![Review queue](docs/review-queue.png)
+![Review queue](docs/review-queue.jpg)
