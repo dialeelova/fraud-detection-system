@@ -31,30 +31,41 @@ estimated fraud cost fell from 609,934 with no system to 309,181 (49.3% saved).
 **Retraining:** a model trained on the first 70% cost 111,392 against 135,784 for the previous one
 on the following 10% (about 18% lower), so it replaced it.
 
-## What I learned
-- Bigger trees raised mean validation average precision from 0.600 to 0.610, but saved less on the test period (49.3% vs 53.8%). I kept the choice made on validation data.
-- Card history features gave no clear gain (0.590 to 0.592, 0.579 to 0.577, 0.611 to 0.617), so I left them out.
-- For the model before retraining, PSI showed no drift in the four values checked, yet average precision fell from 0.649 to about 0.51.
+## Findings
+| Tested | Result | Decision |
+|---|---|---|
+| Bigger trees (256 leaves) | Validation precision up from 0.600 to 0.610, but test savings down from 53.8% to 49.3% | Kept, as the choice was made on validation data |
+| Card history features | No clear gain in three periods | Left out |
+| Drift check (before retraining) | No drift found, but precision fell from 0.649 to about 0.51 | Performance needs tracking too |
 
 ## Limitations
-- Costs are assumed: a review costs 3 and catches the fraud, blocking a good payment costs 10% of its amount.
-- Retraining assumes true fraud labels are already known. Analyst clicks are not used yet.
-- Many feature names are anonymised, so the reasons are hard to interpret.
-- The review page has no login, so it is for local use only.
+- Costs are assumed: a review costs 3, and blocking a good payment costs 10% of its amount.
+- Reviews are assumed to always catch fraud.
+- Retraining needs confirmed fraud labels. Review answers are not used yet.
+- Many features are anonymised, so flag reasons are hard to interpret.
+- The review page has no login and is for local use only.
 
-## Run it
-Put the Kaggle data in `data/raw`, then:
+## How to run
+Download the [Kaggle data](https://www.kaggle.com/competitions/ieee-fraud-detection/data) into `data/raw`.
+
+**1. Set up**
 
     pip install -r requirements.txt
     docker run -d --name fraud-db -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5432:5432 postgres:17
+
+**2. Train and start the API**
+
     python src/thresholds.py
     uvicorn src.api:app
 
-In a second terminal: `python src/replay.py`, then open `/review`.
+**3. Send test payments** (second terminal)
 
-Other commands: `python -m pytest`, `python src/monitor.py`, `python src/retrain.py`.
+    python src/replay.py
 
-Docker version of the API (needs the database and a trained model):
+The review queue is then available at `http://127.0.0.1:8000/review`.
 
-    docker build -t fraud-api .
-    docker run --network host -v "$PWD/models:/app/models" fraud-api
+| Task | Command |
+|---|---|
+| Run tests | `python -m pytest` |
+| Check drift | `python src/monitor.py` |
+| Retrain | `python src/retrain.py` |
